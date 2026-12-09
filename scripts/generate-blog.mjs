@@ -1124,7 +1124,45 @@ function blogSchema() {
    ========================================================= */
 
 function postBodyHtml(value) {
-  return String(value ?? "");
+  return linkifyMarkdown(String(value ?? ""));
+}
+
+/*
+ * The model sometimes cites sources as raw Markdown, e.g.
+ * "([apps.apple.com](https://apps.apple.com/...?utm_source=openai))",
+ * which renders as unclickable text. Turn those into real links and
+ * strip utm_* tracking parameters from every href.
+ */
+function cleanUrl(value) {
+  try {
+    const u = new URL(value);
+    [...u.searchParams.keys()]
+      .filter(k => /^utm_/i.test(k))
+      .forEach(k => u.searchParams.delete(k));
+    return u.href;
+  } catch {
+    return value;
+  }
+}
+
+function escapeText(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function linkifyMarkdown(html) {
+  return html
+    .replace(
+      /\[([^\]\n<>]{1,200})\]\((https?:\/\/[^\s)<>"]+)\)/g,
+      (_, label, url) =>
+        `<a href="${safeUrl(cleanUrl(url))}" target="_blank" rel="noopener">${escapeText(label)}</a>`
+    )
+    .replace(
+      /href="(https?:\/\/[^"]+)"/g,
+      (_, url) => `href="${cleanUrl(url).replace(/"/g, "%22")}"`
+    );
 }
 
 function promoteTrustRoute(html) {
