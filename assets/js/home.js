@@ -72,7 +72,7 @@
 
     const build = () => {
       W = journey.clientWidth; H = journey.clientHeight;
-      mobile = W < 780;
+      mobile = matchMedia('(max-width:900px)').matches;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const jr = journey.getBoundingClientRect();
       // anchor points: one per step, aligned to each step's vertical middle
