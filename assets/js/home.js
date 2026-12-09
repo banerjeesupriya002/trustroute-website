@@ -260,6 +260,46 @@
     show(0);
   }
 
+  /* ---------------- rewards milestone tracker ---------------- */
+  const rw = $('#rwTrack');
+  if (rw) {
+    const slider = $('#rwSlider', rw), out = $('#rwRides', rw), unit = $('#rwUnit', rw), next = $('#rwNext', rw);
+    const stops = $$('#rwStops li[data-at]', rw).filter((li) => !li.classList.contains('rw-more'));
+    const marks = stops.map((li) => +li.dataset.at);
+    const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+    let prev = +slider.value;
+    const paint = (celebrate) => {
+      const n = +slider.value;
+      slider.style.setProperty('--p', (n / +slider.max) * 100 + '%');
+      out.textContent = n === +slider.max ? n + '+' : n;
+      unit.textContent = n === 1 ? 'ride completed' : 'rides completed';
+      const upcoming = marks.find((m) => m > n);
+      stops.forEach((li, i) => {
+        const on = n >= marks[i];
+        li.classList.toggle('is-on', on);
+        li.classList.toggle('is-next', marks[i] === upcoming);
+        if (celebrate && on && prev < marks[i]) {
+          li.classList.remove('is-pop'); void li.offsetWidth; li.classList.add('is-pop');
+          const r = li.getBoundingClientRect();
+          if (TR.confetti) TR.confetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+        }
+      });
+      const bags = marks.filter((m) => n >= m).length;
+      if (n === 0) next.innerHTML = 'Complete your <b>1st ride</b> to unlock a <b>₹5,000 goodie bag</b> 🎁';
+      else if (upcoming) next.innerHTML = `${bags} goodie bag${bags > 1 ? 's' : ''} unlocked + rewards on all ${n} ride${n > 1 ? 's' : ''}. <b>${upcoming - n} more</b> to your ${ord(upcoming)}-ride grand goodie bag.`;
+      else next.innerHTML = `All ${bags} goodie bags unlocked 👑 and more milestones keep coming.`;
+      prev = n;
+    };
+    slider.addEventListener('input', () => paint(true));
+    paint(false);
+    const share = $('.rw-share', rw);
+    if (share && TR.share) share.addEventListener('click', () => TR.share({
+      title: 'TrustRoute Rewards',
+      text: 'TrustRoute gives a ₹5,000 goodie bag on your first ride, rewards on every ride and grand goodie bags at 10, 25, 50 and 100 rides 🎁 Let’s commute together:',
+      url: location.origin + location.pathname + '#rewards'
+    }));
+  }
+
   /* ---------------- trending teaser ---------------- */
   const teaser = $('#trendingTeaser');
   if (teaser && window.TR_TRENDING && TR.routeCard) {
