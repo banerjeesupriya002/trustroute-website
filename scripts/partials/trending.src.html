@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trending on TrustRoute: hot commute routes, features &amp; commuter picks</title>
+<meta name="description" content="See which verified carpool routes are heating up across Bengaluru, Delhi NCR, Mumbai, Hyderabad, Pune and Chennai, plus trending TrustRoute features and commuter picks.">
+<link rel="canonical" href="https://trustroute.app/trending.html">
+<meta name="theme-color" content="#050d17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrustRoute">
+<meta property="og:title" content="Trending on TrustRoute 🔥">
+<meta property="og:description" content="Hot commute corridors, trending features and commuter picks: verified carpooling across India.">
+<meta property="og:url" content="https://trustroute.app/trending.html">
+<meta property="og:image" content="https://trustroute.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trending on TrustRoute 🔥">
+<meta name="twitter:description" content="Hot commute corridors, trending features and commuter picks: verified carpooling across India.">
+<meta name="twitter:image" content="https://trustroute.app/assets/og-image.jpg">
+<script>
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('tr-theme')}catch(e){}d.dataset.theme=t||'dark';d.dataset.splash='off';})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page-trending">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+{{NAV}}
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="t-hero">
+  <div class="blob blob--teal" aria-hidden="true" style="width:800px;height:800px;left:-280px;top:-300px"></div>
+  <div class="blob blob--pink" aria-hidden="true" style="width:600px;height:600px;right:-200px;top:10%"></div>
+  <div class="wrap t-hero-grid">
+    <div class="t-hero-copy">
+      <span class="kicker reveal"><span class="dot"></span><span id="tUpdated">This week</span> · sample snapshot</span>
+      <h1 class="h-mega split-words">
+        <span class="line"><span class="w"><span style="--i:0">What's</span></span></span>
+        <span class="line"><span class="w"><span style="--i:1" class="grad-text">trending</span></span> <span class="w"><span style="--i:2" class="t-fire">🔥</span></span></span>
+      </h1>
+      <p class="lede reveal">The commute corridors heating up, the features everyone's switching on, and the gear that makes the daily ride a vibe. Updated weekly.</p>
+      <div class="t-stats stagger">
+        <div class="t-stat"><b id="tStatRoutes">15</b><span>hot corridors</span></div>
+        <div class="t-stat"><b id="tStatCities">6</b><span>cities</span></div>
+        <div class="t-stat"><b id="tStatTop">+57%</b><span>top weekly jump</span></div>
+      </div>
+    </div>
+    <div class="t-spot reveal" id="tSpot" aria-label="Number one trending route">
+      <!-- filled by trending.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="t-ticker" aria-hidden="true"><div class="tape-track" id="tTicker"></div></div>
+
+<!-- ============ STICKY TABS ============ -->
+<nav class="t-tabs" aria-label="Trending sections">
+  <div class="wrap"><div class="t-tabs-inner">
+    <a href="#routes" class="is-active">🛣️ Routes</a>
+    <a href="#features">⚡ Features</a>
+    <a href="#picks">🛍️ Commuter picks</a>
+    <a href="#cities">🏙️ City heat</a>
+    <a href="#polls">🗳️ Hot takes</a>
+  </div></div>
+</nav>
+
+<!-- ============ ROUTES ============ -->
+<section class="section--tight" id="routes">
+  <div class="wrap">
+    <div class="rail-head" style="margin-bottom:24px">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker reveal">Trending routes</span>
+        <h2 class="h-xl" data-split>Corridors everyone's carpooling.</h2>
+      </div>
+      <label class="t-sort reveal">
+        <span>Sort</span>
+        <select id="tSort">
+          <option value="hot">🔥 Hottest</option>
+          <option value="short">📏 Shortest</option>
+          <option value="cheap">💸 Lowest fare</option>
+        </select>
+      </label>
+    </div>
+    <div class="t-filters reveal" role="group" aria-label="Filter routes" id="tFilters"></div>
+    <div class="grid-3" id="tRoutes" aria-live="polite"></div>
+    <div class="t-empty" id="tEmpty" hidden>
+      <span>🫥</span>
+      <b>Nothing here yet</b>
+      <p class="muted">Tap ♥ on a route to save it, or pick another filter.</p>
+    </div>
+    <p class="sample-note" style="margin-top:18px">ⓘ Fares, growth and seats are an illustrative sample snapshot, not live app statistics. Actual fares are set by each owner's fare ladder.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section--tight" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Trending features</span>
+      <h2 class="h-xl" data-split>The toggles everyone's flipping on.</h2>
+    </div>
+    <div class="t-feats stagger" id="tFeats"></div>
+  </div>
+</section>
+
+<!-- ============ PICKS ============ -->
+<section class="section--tight" id="picks">
+  <div class="wrap">
+    <div class="rail-head" style="margin-bottom:24px">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker reveal">Commuter picks</span>
+        <h2 class="h-xl" data-split>Trending gear for the daily ride.</h2>
+        <p class="lede reveal">Small things that make a shared commute smoother. Not sponsored, no affiliate links. Just good ideas.</p>
+      </div>
+    </div>
+    <div class="t-filters reveal" role="group" aria-label="Filter picks" id="tPickFilters">
+      <button type="button" class="chip is-active" data-for="all">All</button>
+      <button type="button" class="chip" data-for="Rider">🙋 For riders</button>
+      <button type="button" class="chip" data-for="Owner">🚗 For car owners</button>
+    </div>
+    <div class="t-picks" id="tPicks"></div>
+    <p class="sample-note" style="margin-top:18px">ⓘ Price bands are rough guides only. TrustRoute doesn't sell or endorse specific brands.</p>
+  </div>
+</section>
+
+<!-- ============ CITY HEAT ============ -->
+<section class="section--tight" id="cities">
+  <div class="wrap t-city-wrap">
+    <div class="section-head">
+      <span class="kicker reveal">City heat</span>
+      <h2 class="h-xl" data-split>Which city's carpool game is strongest?</h2>
+      <p class="lede reveal">Relative route-search heat this week (sample). Tap a city to jump to its routes.</p>
+    </div>
+    <div class="t-bars" id="tBars" data-reveal></div>
+  </div>
+</section>
+
+<!-- ============ POLLS ============ -->
+<section class="section--tight" id="polls">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">Hot takes</span>
+      <h2 class="h-xl" data-split>Carpool etiquette: pick a side.</h2>
+      <p class="lede reveal">No wrong answers. Okay, maybe one. Your picks stay on your device.</p>
+    </div>
+    <div class="t-polls stagger" id="tPolls"></div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section--tight" id="download">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="floaty f1" aria-hidden="true">🔥</span><span class="floaty f2" aria-hidden="true">🛣️</span><span class="floaty f3" aria-hidden="true">💸</span><span class="floaty f4" aria-hidden="true">✅</span>
+      <div class="cta-mark" aria-hidden="true">{{MARK}}</div>
+      <h2 class="h-xl">Your route could be next on the list.</h2>
+      <p>Post your commute or find a verified ride on it. Free on Google Play and the App Store.</p>
+      {{STORES}}
+    </div>
+  </div>
+</section>
+
+</main>
+
+{{FOOTER}}
+
+<script src="assets/js/trending-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/trending.js"></script>
+</body>
+</html>
