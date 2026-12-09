@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrustRoute — Verified People. Trusted Rides.</title>
+<meta name="description" content="TrustRoute is a verified, zero-commission carpool network for office commuters across India. Aadhaar-verified profiles, fixed fares, women-only rides.">
+
+<link rel="canonical" href="https://trustroute.app/index.html">
+<meta name="theme-color" content="#050d17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrustRoute">
+<meta property="og:title" content="TrustRoute — Verified People. Trusted Rides.">
+<meta property="og:description" content="TrustRoute is a verified, zero-commission carpool network for office commuters across India. Aadhaar-verified profiles, fixed fares, women-only rides.">
+<meta property="og:url" content="https://trustroute.app/index.html">
+<meta property="og:image" content="https://trustroute.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrustRoute — Verified People. Trusted Rides.">
+<meta name="twitter:description" content="TrustRoute is a verified, zero-commission carpool network for office commuters across India. Aadhaar-verified profiles, fixed fares, women-only rides.">
+<meta name="twitter:image" content="https://trustroute.app/assets/og-image.jpg">
+
+<script>
+/* theme + intro decision before first paint (no flash) */
+(function(){
+  var d=document.documentElement,t=null;
+  try{t=localStorage.getItem('tr-theme')}catch(e){}
+    d.dataset.theme=t||'dark';
+  var seen=false;try{seen=sessionStorage.getItem('tr-splash')==='1'}catch(e){}
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.dataset.splash=(seen||rm)?'off':'on';
+})();
+</script>
+<style>html:not([data-splash="on"]) .splash{display:none}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "TrustRoute",
+  "description": "Aadhaar-verified carpooling for the daily office commute. Fixed fares, zero commission, women-only rides.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Android, iOS",
+  "url": "https://trustroute.app/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.emergent.verifiedcommute.kr5l3d&hl=en_IN",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "publisher": { "@type": "Organization", "name": "TrustRoute", "email": "hello@trustroute.app" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- ============ INTRO SPLASH (motion logo) ============ -->
+<div class="splash" aria-hidden="true">
+  <div class="splash-road"></div>
+  <div class="splash-inner">
+    {{MARK}}
+    <div class="splash-word"><span style="--i:0">T</span><span style="--i:1">r</span><span style="--i:2">u</span><span style="--i:3">s</span><span style="--i:4">t</span><span class="r" style="--i:5">R</span><span class="r" style="--i:6">o</span><span class="r" style="--i:7">u</span><span class="r" style="--i:8">t</span><span class="r" style="--i:9">e</span></div>
+    <div class="splash-tag">Verified people · Trusted rides</div>
+  </div>
+  <span class="splash-skip">tap to skip</span>
+</div>
+
+<!-- ============ NAV ============ -->
+{{NAV}}
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="blob blob--teal" aria-hidden="true"></div>
+  <div class="blob blob--pink" aria-hidden="true"></div>
+  <div class="hero-net" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g>
+        <path class="grid-line" d="M0 180H1440M0 360H1440M0 540H1440M0 720H1440M240 0V900M480 0V900M720 0V900M960 0V900M1200 0V900"/>
+      </g>
+      <path id="hr1" class="route r1" d="M-40 760 C 200 740, 260 560, 480 540 S 760 380, 960 360 S 1260 160, 1500 120"/>
+      <path id="hr2" class="route r2" d="M-40 260 C 220 300, 300 420, 520 430 S 820 640, 1060 620 S 1360 760, 1500 820"/>
+      <path id="hr3" class="route r3" d="M300 960 C 340 720, 600 700, 700 520 S 860 160, 1100 -40"/>
+      <circle class="runner" r="5" fill="#d7ff3d" style="offset-path:path('M-40 760 C 200 740, 260 560, 480 540 S 760 380, 960 360 S 1260 160, 1500 120')"/>
+      <circle class="runner b" r="5" fill="#ff5fae" style="offset-path:path('M-40 260 C 220 300, 300 420, 520 430 S 820 640, 1060 620 S 1360 760, 1500 820')"/>
+      <circle class="runner c" r="5" fill="#86e3c6" style="offset-path:path('M300 960 C 340 720, 600 700, 700 520 S 860 160, 1100 -40')"/>
+      <g><circle class="node" cx="480" cy="540" r="7"/><circle class="node-ping" cx="480" cy="540" r="7"/></g>
+      <g><circle class="node" cx="960" cy="360" r="7"/><circle class="node-ping" cx="960" cy="360" r="7" style="animation-delay:-.8s"/></g>
+      <g><circle class="node" cx="1060" cy="620" r="7"/><circle class="node-ping" cx="1060" cy="620" r="7" style="animation-delay:-1.6s"/></g>
+      <g><circle class="node" cx="700" cy="520" r="7"/><circle class="node-ping" cx="700" cy="520" r="7" style="animation-delay:-2.1s"/></g>
+    </svg>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker reveal"><span class="dot"></span>Verified carpooling · PAN India</span>
+      <h1 class="h-mega split-words">
+        <span class="line"><span class="w"><span style="--i:0">Verified</span></span> <span class="w"><span style="--i:1">people.</span></span></span>
+        <span class="line"><span class="w"><span style="--i:2">Trusted</span></span> <span class="w"><span style="--i:3">rides.</span></span></span>
+        <span class="line"><span class="w"><span style="--i:4">Zero</span></span> <span class="w" style="overflow:visible"><span style="--i:5"><span class="rotator" aria-live="off"><span>sus.</span><span>haggling.</span><span>randoms.</span><span>drama.</span></span></span></span></span>
+      </h1>
+      <p class="lede reveal">Carpool to work with Aadhaar-verified people on your route, at a fixed fare, with zero commission. No anonymous groups, no haggling, no guessing who's driving.</p>
+      <div class="hero-ctas reveal">
+        {{STORES}}
+        <a class="btn btn--ghost magnetic" href="#how-it-works">See how it works <span class="arrow">→</span></a>
+      </div>
+      <div class="hero-proof stagger">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v5c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Aadhaar-verified profiles</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Zero commission, ever</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Women-only rides</span>
+      </div>
+    </div>
+
+    <div class="hero-stage reveal" aria-label="TrustRoute app screens">
+      <div class="app-badge" aria-hidden="true">{{MARK}}</div>
+      <div class="phone">
+        <div class="phone-screen">
+          <span class="phone-notch"></span>
+          <img src="assets/shot-savings.webp" width="640" height="1381" alt="TrustRoute home screen showing this month's savings and nearby verified rides">
+          <img src="assets/shot-know-driver.webp" width="640" height="1381" alt="Verified driver profile with Aadhaar, DL-RC and employer badges" loading="lazy">
+          <img src="assets/shot-fixed-fares.webp" width="640" height="1381" alt="Fare ladder: fixed fares per drop point" loading="lazy">
+          <img src="assets/shot-trip-control.webp" width="640" height="1381" alt="Trip tracker: Posted, Started, Completed" loading="lazy">
+          <span class="phone-glare"></span>
+        </div>
+        <div class="phone-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="orbit o1" aria-hidden="true"><span class="sticker sticker--lime" style="--rot:-6deg"><span class="em">✅</span>Aadhaar verified</span></div>
+      <div class="orbit o2" aria-hidden="true"><span class="sticker" style="--rot:5deg"><span class="em">💸</span>₹0 commission</span></div>
+      <div class="orbit o3" aria-hidden="true"><span class="sticker sticker--pink" style="--rot:4deg"><span class="em">🙋‍♀️</span>Women-only mode</span></div>
+      <div class="orbit o4" aria-hidden="true"><span class="sticker sticker--teal" style="--rot:-4deg"><span class="em">📍</span>Live trip tracking</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i>scroll</div>
+</section>
+
+<!-- ============ TAPES ============ -->
+<div class="tapes" aria-hidden="true">
+  <div class="tape-row"><div class="tape"><div class="tape-track">
+    <span>Verified humans only</span><span>Zero commission</span><span>Fixed fares</span><span>Women-only rides</span><span>Split the fare, not the vibe</span><span>No sus drivers</span>
+    <span>Verified humans only</span><span>Zero commission</span><span>Fixed fares</span><span>Women-only rides</span><span>Split the fare, not the vibe</span><span>No sus drivers</span>
+  </div></div></div>
+  <div class="tape-row alt"><div class="tape"><div class="tape-track">
+    <span>Aadhaar eKYC</span><span>DL &amp; RC checked</span><span>Group chat</span><span>Live location</span><span>Reliability score</span><span>Direct UPI</span>
+    <span>Aadhaar eKYC</span><span>DL &amp; RC checked</span><span>Group chat</span><span>Live location</span><span>Reliability score</span><span>Direct UPI</span>
+  </div></div></div>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">The commute problem</span>
+      <h2 class="h-xl" data-split>Carpooling with strangers shouldn't feel like a gamble.</h2>
+      <p class="lede reveal">Anonymous carpool groups and cash-haggling chat threads leave you guessing who's driving, what you'll actually pay, and whether the ride even shows up. TrustRoute replaces the guesswork with verified identities, fixed per-stop fares, and a trip status you can track end to end.</p>
+    </div>
+    <div class="vs">
+      <div class="vs-col stagger">
+        <div class="vs-title">🫠 The group-chat era</div>
+        <div class="vs-item bad"><span class="ic">✕</span><span class="t">Unknown driver, no ID check</span></div>
+        <div class="vs-item bad"><span class="ic">✕</span><span class="t">Fare negotiated in the group chat</span></div>
+        <div class="vs-item bad"><span class="ic">✕</span><span class="t">“Bro where are you??” × 12 calls</span></div>
+        <div class="vs-item bad"><span class="ic">✕</span><span class="t">No idea if the ride shows up</span></div>
+      </div>
+      <div class="vs-mid reveal"><span>VS</span></div>
+      <div class="vs-col stagger">
+        <div class="vs-title">💚 The TrustRoute era</div>
+        <div class="vs-item good"><span class="ic">✓</span><span>Aadhaar, DL &amp; RC verified</span></div>
+        <div class="vs-item good"><span class="ic">✓</span><span>Fixed fare ladder, per stop</span></div>
+        <div class="vs-item good"><span class="ic">✓</span><span>One trip chat + live location</span></div>
+        <div class="vs-item good"><span class="ic">✓</span><span>Visible reliability on every profile</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS: scroll-driven route ============ -->
+<section class="section" id="how-it-works" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">How it works</span>
+      <h2 class="h-xl" data-split>Four stops. One trusted ride.</h2>
+      <p class="lede reveal">Scroll and ride along: from verification to a completed trip.</p>
+    </div>
+    <div class="journey">
+      <svg class="journey-svg" aria-hidden="true">
+        <defs><linearGradient id="trailGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb28e"/><stop offset=".6" stop-color="#86e3c6"/><stop offset="1" stop-color="#d7ff3d"/></linearGradient></defs>
+        <path class="track" d=""/>
+        <path class="trail" d=""/>
+      </svg>
+      <div class="journey-car" aria-hidden="true"><div class="car-wrap">{{MARK}}</div></div>
+      <div class="journey-steps">
+        <div class="jstep">
+          <span class="num">01</span>
+          <div class="card">
+            <h3 class="h-md">Verify once 🪪</h3>
+            <p>Aadhaar eKYC and your official email confirm who you are. Car owners additionally verify their Driving Licence and Vehicle RC, checked through a licensed provider.</p>
+            <div class="tagrow"><span>Aadhaar eKYC</span><span>Official email</span><span>DL + RC</span></div>
+          </div>
+        </div>
+        <div class="jstep">
+          <span class="num">02</span>
+          <div class="card">
+            <h3 class="h-md">Post or search a route 🗺️</h3>
+            <p>Offer a seat in your own car, or search for verified rides already running along your commute, with your employer shown as a trust signal.</p>
+            <div class="tagrow"><span>Offer a seat</span><span>Find a ride</span><span>Employer badge</span></div>
+          </div>
+        </div>
+        <div class="jstep">
+          <span class="num">03</span>
+          <div class="card">
+            <h3 class="h-md">Lock a fixed fare 🔒</h3>
+            <p>Every route has a fare ladder: a set price per stop. Book your seat at that price. No negotiation, no last-minute surprises.</p>
+            <div class="tagrow"><span>Fare ladder</span><span>Direct UPI</span><span>₹0 commission</span></div>
+          </div>
+        </div>
+        <div class="jstep">
+          <span class="num">04</span>
+          <div class="card">
+            <h3 class="h-md">Ride, tracked end to end 📍</h3>
+            <p>Every trip moves through Posted → Started → Completed, visible to both the owner and the rider, and reflected in each other's reliability score.</p>
+            <div class="tagrow"><span>Posted</span><span>Started</span><span>Completed</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="journey-end">
+        <div class="done"><i>✓</i>Arrived. Trusted.</div>
+        <span class="muted">That's the whole thing. Simple, right?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="section--tight" style="background:linear-gradient(180deg,transparent,var(--bg-2) 30%,var(--bg-2) 70%,transparent)">
+  <div class="wrap">
+    <div class="rail-head" style="margin-bottom:10px">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker reveal">Inside the app</span>
+        <h2 class="h-xl" data-split>See it in action.</h2>
+        <p class="lede reveal">Every screen is built around one idea: always know who you're riding with, and what it costs.</p>
+      </div>
+      <div class="rail-ctrl reveal">
+        <button class="icon-btn" type="button" data-rail-prev="#shotRail" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon-btn" type="button" data-rail-next="#shotRail" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="rail-wrap">
+    <div class="rail stagger" id="shotRail" tabindex="0" aria-label="App screenshots, scroll horizontally">
+      <figure class="rail-item" style="margin:0"><div class="shot"><img src="assets/shot-savings.webp" width="640" height="1381" loading="lazy" alt="TrustRoute home screen showing this month's savings, CO2 saved, and nearby verified rides"></div><figcaption class="cap"><b>01</b><span>Your savings, live</span></figcaption></figure>
+      <figure class="rail-item" style="margin:0"><div class="shot"><img src="assets/shot-post-ride.webp" width="640" height="1381" loading="lazy" alt="Offer a ride screen: posting a route with schedule and trip type in seconds"></div><figcaption class="cap"><b>02</b><span>Post a ride in seconds</span></figcaption></figure>
+      <figure class="rail-item" style="margin:0"><div class="shot"><img src="assets/shot-fixed-fares.webp" width="640" height="1381" loading="lazy" alt="Fare ladder screen: fixed, non-negotiable fares set per drop point"></div><figcaption class="cap"><b>03</b><span>Fixed fares per stop</span></figcaption></figure>
+      <figure class="rail-item" style="margin:0"><div class="shot"><img src="assets/shot-book-seat.webp" width="640" height="1381" loading="lazy" alt="Book a seat screen: choosing pickup, drop and seats in one tap"></div><figcaption class="cap"><b>04</b><span>Book in one tap</span></figcaption></figure>
+      <figure class="rail-item" style="margin:0"><div class="shot"><img src="assets/shot-know-driver.webp" width="640" height="1381" loading="lazy" alt="Trip details screen showing a verified driver profile with Aadhaar, DL-RC and employer badges"></div><figcaption class="cap"><b>05</b><span>Know your driver</span></figcaption></figure>
+      <figure class="rail-item" style="margin:0"><div class="shot"><img src="assets/shot-trip-control.webp" width="640" height="1381" loading="lazy" alt="Trip details screen with a Posted, Started, Completed status tracker"></div><figcaption class="cap"><b>06</b><span>Track every trip</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENTO FEATURES ============ -->
+<section class="section" id="why-trustroute">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Why TrustRoute</span>
+      <h2 class="h-xl" data-split>The everyday carpool, with <span class="hl hl--dark">trust built in.</span></h2>
+      <p class="lede reveal">Everything important before you share a ride: who you're travelling with, what you'll pay, and what happens along the way.</p>
+    </div>
+    <div class="bento stagger">
+      <article class="card b-verify">
+        <span class="kicker" style="align-self:flex-start">Verified &amp; trusted</span>
+        <h3>Know exactly who's in the car.</h3>
+        <p>Aadhaar, Driving Licence, Vehicle RC and employer-email verification stand behind every profile before you ever book.</p>
+        <div class="idcard" aria-hidden="true">
+          <span class="scan"></span>
+          <div class="avatar">AK</div>
+          <div class="lines"><i></i><i></i></div>
+          <div class="badges"><span>✓ Aadhaar</span><span>✓ DL</span><span>✓ RC</span><span>✓ Employer</span></div>
+        </div>
+      </article>
+      <article class="card b-zero">
+        <div class="big-num grad-text">0<small>%</small></div>
+        <h3>Zero commission</h3>
+        <p>Fares move directly between rider and owner via UPI. TrustRoute doesn't process, hold, or take a cut of any payment.</p>
+      </article>
+      <article class="card b-women">
+        <h3>Women-only rides 🙋‍♀️</h3>
+        <p>Choose women-only ride matching for a commute that feels more comfortable, end to end.</p>
+        <div class="toggle-demo" aria-hidden="true"><span class="sw"></span><b>Women-only matching</b></div>
+      </article>
+      <article class="card b-fare">
+        <h3>Fixed fares</h3>
+        <p>See the fare upfront with a clear per-stop fare ladder. No bargaining.</p>
+        <div class="b-visual" aria-hidden="true">
+          <div class="ladder"><i style="--h:30%"></i><i style="--h:52%"></i><i style="--h:74%"></i><i style="--h:100%"></i></div>
+          <div class="ladder-labels"><span>Stop 1</span><span>Stop 2</span><span>Stop 3</span><span>Office</span></div>
+        </div>
+      </article>
+      <article class="card b-rel">
+        <h3>Reliability, visible</h3>
+        <p>On-time pickups and a clean cancellation record show up on every profile.</p>
+        <div class="b-visual" aria-hidden="true"><div class="ring"><svg viewBox="0 0 96 96"><circle class="tr" cx="48" cy="48" r="40"/><circle class="fl" cx="48" cy="48" r="40"/></svg><b>★</b></div></div>
+      </article>
+      <article class="card b-green">
+        <h3>Lighter on the city</h3>
+        <p>Fewer cars making the same trip means less congestion and lower emissions.</p>
+        <div class="b-visual leafy" aria-hidden="true"><span style="--i:0">🌱</span><span style="--i:1">🌿</span><span style="--i:2">🍃</span></div>
+      </article>
+      <article class="card b-share">
+        <h3>Share. Save. Connect.</h3>
+        <p>Split the cost of a commute you're already making, with colleagues heading the same way.</p>
+        <div class="avatars" aria-hidden="true"><span style="background:var(--lime)">R</span><span style="background:var(--mint)">S</span><span style="background:var(--pink)">P</span><span style="background:var(--amber)">+1</span></div>
+      </article>
+      <article class="card b-track">
+        <h3>Trip visibility</h3>
+        <p>Follow the ride from Posted → Started → Completed, with key trip information visible to both sides.</p>
+        <div class="status-track" aria-hidden="true"><div class="st"><i></i>Posted</div><div class="bar"></div><div class="st"><i></i>Started</div><div class="bar"></div><div class="st"><i></i>Completed</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRENDING TEASER ============ -->
+<section class="section--tight" id="trending">
+  <div class="wrap">
+    <div class="rail-head" style="margin-bottom:clamp(28px,4vw,46px)">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker reveal"><span class="dot"></span>Trending this week</span>
+        <h2 class="h-xl" data-split>Routes that are <span class="grad-text">heating up</span> 🔥</h2>
+      </div>
+      <a class="btn btn--lime magnetic reveal" href="trending.html">See all trending <span class="arrow">→</span></a>
+    </div>
+    <div class="grid-3 stagger" id="trendingTeaser"></div>
+    <p class="sample-note reveal" style="margin-top:16px">ⓘ Illustrative sample snapshot: not live app statistics.</p>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="section" id="savings">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">See what you'd save</span>
+      <h2 class="h-xl" data-split>Your commute, split three ways.</h2>
+      <p class="lede reveal">Drag the slider to match your current commute spend and see roughly what a shared, zero-commission ride could save you.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div>
+          <label for="calcSpend">What you spend on commuting each month <span class="calc-val" id="calcSpendValue">₹6,000</span></label>
+          <input type="range" id="calcSpend" class="slider" min="1000" max="15000" step="500" value="6000" aria-describedby="calcSpendValue">
+          <div class="ticks"><span>₹1,000</span><span>₹15,000</span></div>
+        </div>
+        <div>
+          <span class="lbl" id="calcGroupLbl">How many people share the ride</span>
+          <div class="seg-ctrl" id="calcGroup" role="group" aria-labelledby="calcGroupLbl">
+            <button type="button" data-size="2" aria-pressed="false"><span class="ppl">🧍🧍</span> 2</button>
+            <button type="button" data-size="3" class="is-active" aria-pressed="true"><span class="ppl">🧍🧍🧍</span> 3</button>
+            <button type="button" data-size="4" aria-pressed="false"><span class="ppl">🧍🧍🧍🧍</span> 4</button>
+          </div>
+        </div>
+        <p class="calc-note">TrustRoute never takes a commission. The fare is fixed and split directly between everyone in the car, so more people sharing means a smaller share for you.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="lbl">Estimated monthly saving</span>
+        <div class="calc-big" id="calcMonthly">₹4,000</div>
+        <hr>
+        <span class="lbl">That's roughly, per year</span>
+        <div class="calc-mid" id="calcAnnual">₹48,000</div>
+        <b id="calcVibe" style="font-size:1.05rem">That’s a new phone upgrade, no EMI 📱</b>
+        <a class="btn magnetic" href="#download">Start saving <span class="arrow">→</span></a>
+        <p class="calc-disc">An illustrative estimate based on splitting your current commute cost evenly, not a guaranteed fare. Actual savings depend on your route and fare ladder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIBE CHECK QUIZ ============ -->
+<section class="section--tight" id="vibe-check">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">30-second vibe check</span>
+      <h2 class="h-xl" data-split>Is your commute giving <span class="grad-text">safe</span> or <span style="color:var(--pink)">sus?</span></h2>
+      <p class="lede reveal">Five quick questions about how you get to work today. See the gaps, and what TrustRoute closes automatically.</p>
+    </div>
+    <div class="quiz reveal" id="quiz">
+      <div class="quiz-bar" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i></div>
+      <div class="quiz-q" data-q="0">
+        <span class="ql">Question 1 of 5</span>
+        <p class="qt">Before you get in, do you know the driver's full name?</p>
+        <div class="quiz-choices"><button type="button" class="quiz-choice" data-answer="yes"><span class="e">😌</span>Yes, always</button><button type="button" class="quiz-choice" data-answer="no"><span class="e">😶</span>Not really</button></div>
+      </div>
+      <div class="quiz-q" data-q="1" hidden>
+        <span class="ql">Question 2 of 5</span>
+        <p class="qt">Has the driver's licence and vehicle been checked by anyone other than the driver?</p>
+        <div class="quiz-choices"><button type="button" class="quiz-choice" data-answer="yes"><span class="e">🪪</span>Yes</button><button type="button" class="quiz-choice" data-answer="no"><span class="e">🤷</span>No / not sure</button></div>
+      </div>
+      <div class="quiz-q" data-q="2" hidden>
+        <span class="ql">Question 3 of 5</span>
+        <p class="qt">Is your fare fixed in advance, with no negotiation once you're in the car?</p>
+        <div class="quiz-choices"><button type="button" class="quiz-choice" data-answer="yes"><span class="e">🔒</span>Yes, fixed</button><button type="button" class="quiz-choice" data-answer="no"><span class="e">🎲</span>It varies</button></div>
+      </div>
+      <div class="quiz-q" data-q="3" hidden>
+        <span class="ql">Question 4 of 5</span>
+        <p class="qt">Can a friend or family member see your live location during the ride?</p>
+        <div class="quiz-choices"><button type="button" class="quiz-choice" data-answer="yes"><span class="e">📍</span>Yes</button><button type="button" class="quiz-choice" data-answer="no"><span class="e">🙈</span>No</button></div>
+      </div>
+      <div class="quiz-q" data-q="4" hidden>
+        <span class="ql">Question 5 of 5</span>
+        <p class="qt">If something felt wrong, could you instantly share exactly who you're riding with and where?</p>
+        <div class="quiz-choices"><button type="button" class="quiz-choice" data-answer="yes"><span class="e">⚡</span>Yes, instantly</button><button type="button" class="quiz-choice" data-answer="no"><span class="e">⏳</span>It'd take a while</button></div>
+      </div>
+      <div class="quiz-res" hidden>
+        <div class="quiz-score">
+          <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="tr" cx="75" cy="75" r="65"/><circle class="fl" cx="75" cy="75" r="65"/></svg>
+          <div class="lab"><b>0</b><span>of 5 checks</span></div>
+        </div>
+        <p class="quiz-verdict">Here's how your commute checks out</p>
+        <ul class="quiz-list"></ul>
+        <div class="quiz-actions">
+          <a class="btn btn--lime" href="#download">Get all 5, every ride <span class="arrow">→</span></a>
+          <button type="button" class="btn quiz-share">Share my score ↗</button>
+          <button type="button" class="btn btn--ghost quiz-retake">Retake</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RIDERS & OWNERS ============ -->
+<section class="section" id="for-users">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">For every side of the commute</span>
+      <h2 class="h-xl" data-split>Need a seat? Got a seat? You're covered.</h2>
+    </div>
+    <div class="split stagger">
+      <article class="card aud rider">
+        <span class="emoji" aria-hidden="true">🙋</span>
+        <span class="tagline">For riders</span>
+        <h3 class="h-lg">Find a verified ride</h3>
+        <p class="muted">Search your route, review the owner and fare, then book the seat that fits your commute.</p>
+        <ul><li>Search routes and pickup points</li><li>Review verification and reliability signals</li><li>See fixed fares before booking</li><li>Book a seat and pay directly via UPI</li></ul>
+      </article>
+      <article class="card aud owner">
+        <span class="emoji" aria-hidden="true">🚗</span>
+        <span class="tagline">For car owners</span>
+        <h3 class="h-lg">Share the ride you're already making</h3>
+        <p class="muted">Offer available seats on your regular commute and recover part of your travel cost through cost-sharing.</p>
+        <ul><li>Post your route and available seats</li><li>Set your fare ladder in advance</li><li>Accept verified riders</li><li>Build a visible reliability record</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="section--tight" id="difference">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Why it's different</span>
+      <h2 class="h-xl" data-split>More structure than a group chat. Less friction than a cab.</h2>
+    </div>
+    <div class="compare reveal" role="table" aria-label="Traditional carpool groups compared with TrustRoute">
+      <div class="compare-row head" role="row"><div class="k" role="columnheader">Before you ride</div><div class="them" role="columnheader">Group-chat carpools</div><div class="us" role="columnheader">TrustRoute</div></div>
+      <div class="compare-row" role="row"><div class="k" role="cell">Identity verification</div><div class="them" role="cell">Varies</div><div class="us" role="cell"><span class="ck">✓</span>Built into onboarding</div></div>
+      <div class="compare-row" role="row"><div class="k" role="cell">Driver &amp; vehicle checks</div><div class="them" role="cell">Often manual</div><div class="us" role="cell"><span class="ck">✓</span>DL &amp; RC verification</div></div>
+      <div class="compare-row" role="row"><div class="k" role="cell">Fare clarity</div><div class="them" role="cell">Can be negotiated</div><div class="us" role="cell"><span class="ck">✓</span>Fixed fare ladder</div></div>
+      <div class="compare-row" role="row"><div class="k" role="cell">Reliability history</div><div class="them" role="cell">Usually invisible</div><div class="us" role="cell"><span class="ck">✓</span>Visible record</div></div>
+      <div class="compare-row" role="row"><div class="k" role="cell">Women-only matching</div><div class="them" role="cell">Depends on the group</div><div class="us" role="cell"><span class="ck">✓</span>Available</div></div>
+      <div class="compare-row" role="row"><div class="k" role="cell">Payment model</div><div class="them" role="cell">Direct / informal</div><div class="us" role="cell"><span class="ck">✓</span>Direct UPI, zero commission</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COORDINATION ============ -->
+<section class="section" id="coordination">
+  <div class="wrap coord">
+    <div>
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker reveal">Better coordination</span>
+        <h2 class="h-xl" data-split>One trip. One chat. One shared view of the route.</h2>
+        <p class="lede reveal">Group Chat keeps the rider and car owner aligned, while live location helps both sides find the right pickup point, understand arrival timing and handle changes without a chain of calls.</p>
+      </div>
+      <div class="coord-points stagger">
+        <div class="coord-point"><span class="n">01</span><div><b>Group Chat</b><span>Coordinate pickup, timing and trip updates in one place.</span></div></div>
+        <div class="coord-point"><span class="n">02</span><div><b>Live location</b><span>Rider and owner can share where they are for smoother handoffs.</span></div></div>
+        <div class="coord-point"><span class="n">03</span><div><b>Less waiting</b><span>Better visibility means fewer missed calls and uncertain pickups.</span></div></div>
+      </div>
+    </div>
+    <div class="map reveal" role="img" aria-label="Animated illustration showing rider and car owner coordinating with chat and live location">
+      <svg class="roads" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+        <path class="road" d="M-20 340 H 420"/>
+        <path class="road" d="M230 -20 V 420"/>
+        <path class="road" d="M-20 120 C 120 140, 260 60, 420 90"/>
+        <path class="live" d="M60 340 C 140 340, 160 230, 230 210 S 330 120, 340 70"/>
+        <g class="car-dot"><circle r="11" fill="#d7ff3d"/><text x="0" y="5" text-anchor="middle" font-size="12">🚗</text></g>
+      </svg>
+      <div class="pin" style="left:85%;top:17%"><span>RIDER · Gate 2</span><i></i></div>
+      <div class="bubble b1"><b>Owner</b>Leaving now, 2 min away 🚗</div>
+      <div class="bubble b2"><b>Rider</b>I'm at Gate 2 👋</div>
+      <div class="bubble b3"><b>Owner</b>See you, grey hatchback ✅</div>
+      <div class="live-card"><span class="ld"></span><div><b>Live trip location</b><small>Both can coordinate pickup</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="section--tight" id="safety">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Trust &amp; safety</span>
+      <h2 class="h-xl" data-split>Every member is checked before they ride.</h2>
+      <p class="fineprint reveal">Safety features on TrustRoute support better decisions. They're an aid to your own judgement, not a guarantee. Full detail is in our <a href="terms.html">Terms &amp; Conditions</a>.</p>
+    </div>
+    <div class="safety stagger">
+      <article class="card"><span class="tag">Identity</span><h3>Aadhaar eKYC</h3><p>Verified through a licensed third-party provider. Your raw Aadhaar number is never stored by TrustRoute, only the verification result.</p></article>
+      <article class="card"><span class="tag">Vehicle</span><h3>Driver &amp; vehicle checks</h3><p>Car owners verify their Driving Licence and Vehicle RC before they can offer a ride to anyone.</p></article>
+      <article class="card"><span class="tag">Workplace</span><h3>Employer trust signal</h3><p>Your employer, drawn from your verified official email domain, is visible to riders and owners before they commit to a trip.</p></article>
+      <article class="card"><span class="tag">Payments</span><h3>Money stays between you</h3><p>Fares are paid directly, rider to owner, via UPI. TrustRoute charges no commission and never processes or holds a payment.</p></article>
+      <article class="card"><span class="tag">Reputation</span><h3>Reliability score</h3><p>On-time pickups and cancellation history build a visible track record on every profile, for both riders and owners.</p></article>
+      <article class="card"><span class="tag">Fair play</span><h3>Transparent cancellations</h3><p>Free cancellation: owners up to 3 hours before departure; riders up to 2 hours. Owner reschedules within 2 hours are recorded on their reliability record.</p></article>
+      <article class="card"><span class="tag">Before you ride</span><h3>Make informed decisions</h3><p>Review the profile, route, fare and reliability signals before you book. Use live trip sharing and SOS features when appropriate.</p></article>
+      <article class="card"><span class="tag">Coordination</span><h3>Group chat + live location</h3><p>Riders and car owners can coordinate in the same trip chat and use live location to make pickup points, arrival timing and last-minute changes easier to manage.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMPLOYERS + COVERAGE ============ -->
+<section class="section" id="employers">
+  <div class="wrap">
+    <div class="emp reveal">
+      <div class="big-mark" aria-hidden="true">{{MARK}}</div>
+      <div>
+        <span class="kicker">For employers</span>
+        <h2 class="h-xl" style="margin-top:18px">Bring a more trusted commute option to your teams.</h2>
+        <p class="lede" style="margin-top:16px">TrustRoute can help employees discover verified carpooling options for their daily commute without requiring the company to operate a transport fleet.</p>
+        <div class="emp-points"><span class="chip">✓ Verified employee network</span><span class="chip">✓ Lower solo-commute costs</span><span class="chip">✓ Shared commuting</span><span class="chip">✓ Mobility benefit opportunity</span></div>
+      </div>
+      <div><a class="btn btn--lime magnetic" href="mailto:hello@trustroute.app?subject=TrustRoute%20Employer%20Partnership">Partner with TrustRoute <span class="arrow">→</span></a></div>
+    </div>
+    <div style="margin-top:clamp(50px,7vw,90px)">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker reveal">Where we operate</span>
+        <h2 class="h-lg" data-split>Built for a PAN-India commute network.</h2>
+        <p class="lede reveal">TrustRoute is expanding across India, bringing verified carpooling to more daily commute corridors without limiting the network to a fixed set of cities or states.</p>
+      </div>
+      <div class="coverage stagger">
+        <div class="cov"><span class="d"></span><div><b>PAN India</b><span>Expanding network</span></div></div>
+        <div class="cov"><span class="d"></span><div><b>More corridors</b><span>Coming progressively</span></div></div>
+        <div class="cov"><span class="d"></span><div><b>One trust layer</b><span>Across the commute</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section--tight" id="faq">
+  <div class="wrap faq">
+    <div class="section-head">
+      <span class="kicker reveal">FAQ</span>
+      <h2 class="h-xl" data-split>Questions before your first ride?</h2>
+      <p class="lede reveal">A few things worth knowing before you download the app.</p>
+    </div>
+    <div class="faq-list stagger">
+      <details class="faq-item"><summary>How does TrustRoute work?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">TrustRoute connects verified people travelling similar daily routes so they can share a commute on a cost-sharing basis. You can either offer a seat or book one.</p></details>
+      <details class="faq-item"><summary>Who can use TrustRoute?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">TrustRoute is intended for users aged 18 and above who complete the required verification. Car owners additionally verify their Driving Licence and Vehicle RC.</p></details>
+      <details class="faq-item"><summary>Do I need a car to use TrustRoute?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. You can use TrustRoute as a rider, a car owner offering seats, or both.</p></details>
+      <details class="faq-item"><summary>How are users verified?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Members complete identity verification and official-email verification. Car owners additionally complete Driving Licence and Vehicle RC checks.</p></details>
+      <details class="faq-item"><summary>How does payment work?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Payment is made directly between the rider and owner via UPI. TrustRoute does not process, hold, or take commission from the payment.</p></details>
+      <details class="faq-item"><summary>Can I choose women-only rides?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Yes. Women-only ride matching is available for users who prefer that option.</p></details>
+      <details class="faq-item"><summary>What happens if someone cancels?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Owners can cancel freely up to 3 hours before departure; riders can cancel booked seats freely up to 2 hours before departure. Owner reschedules within 2 hours of departure are recorded on the owner's reliability record.</p></details>
+      <details class="faq-item"><summary>Is TrustRoute a taxi or transport service?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. TrustRoute is a platform that connects verified individuals travelling the same route to arrange cost-sharing. It does not operate vehicles or provide taxi services.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD CTA ============ -->
+<section class="section--tight" id="download">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="floaty f1" aria-hidden="true">🚗</span><span class="floaty f2" aria-hidden="true">✅</span><span class="floaty f3" aria-hidden="true">💸</span><span class="floaty f4" aria-hidden="true">📍</span>
+      <div class="cta-mark" aria-hidden="true">{{MARK}}</div>
+      <h2 class="h-xl">Your commute, with people you can actually trust.</h2>
+      <p>Free on Google Play and the App Store. Verify once, ride with your people.</p>
+      {{STORES}}
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="section--tight" id="support">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Need help?</span>
+      <h2 class="h-lg" data-split>We're here when you need us.</h2>
+    </div>
+    <div class="support stagger">
+      <div class="card"><h3 class="h-md">Account, verification or booking</h3><p>For help with your TrustRoute account, verification status, bookings or app experience.</p><a class="btn" href="mailto:hello@trustroute.app?subject=TrustRoute%20Support">Contact support <span class="arrow">→</span></a></div>
+      <div class="card"><h3 class="h-md">Safety concern</h3><p>If you need to report a safety concern or serious issue related to a trip, contact TrustRoute directly.</p><a class="btn" href="mailto:hello@trustroute.app?subject=TrustRoute%20Safety%20Concern">Report a concern <span class="arrow">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{{FOOTER}}
+
+<script src="assets/js/trending-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

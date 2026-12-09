@@ -1253,6 +1253,11 @@ async function updateSitemap(allPosts) {
     ],
 
     [
+      "https://trustroute.app/trending.html",
+      "0.8"
+    ],
+
+    [
       "https://trustroute.app/investors.html",
       "0.7"
     ],
