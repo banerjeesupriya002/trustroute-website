@@ -666,8 +666,9 @@ h2{font-weight:600}
 }
 
 @media (max-width: 900px){
-  .legal-layout{grid-template-columns:1fr}
+  .legal-layout{grid-template-columns:minmax(0,1fr)}
   .legal-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:8px}
+  .legal-table{display:block;max-width:100%;overflow-x:auto}
   .pillars{grid-template-columns:1fr}
 }
 

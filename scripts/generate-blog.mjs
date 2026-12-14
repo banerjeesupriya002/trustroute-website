@@ -3,6 +3,8 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 
 const ROOT = process.cwd();
+const fromJsonIndex = process.argv.indexOf("--from-json");
+const fromJson = fromJsonIndex > -1 ? process.argv[fromJsonIndex + 1] : null;
 const apiKey = process.env.ANTHROPIC_API_KEY;
 const model = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 const minQualityScore = 82;
@@ -119,11 +121,11 @@ function normalizeCategory(category) {
    ENVIRONMENT CHECK
    ========================================================= */
 
-if (!apiKey) {
-  throw new Error("ANTHROPIC_API_KEY GitHub secret is required.");
+if (!apiKey && !fromJson) {
+  throw new Error("ANTHROPIC_API_KEY GitHub secret is required (or pass --from-json <article.json>).");
 }
 
-const anthropic = new Anthropic({ apiKey });
+const anthropic = apiKey ? new Anthropic({ apiKey }) : null;
 
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 const MAX_PAUSE_RESUMES = 5;
@@ -193,6 +195,20 @@ const editorialPillars = [
   "Relevant Indian mobility policy, infrastructure and urban-development changes"
 ];
 
+
+/*
+ * Two ways to get the article:
+ *
+ * --from-json <file>  An article already researched, written and
+ *                     fact-checked by a scheduled Claude session
+ *                     (no API key, runs on the Claude plan).
+ * (default)           Generate it here through the Claude API.
+ */
+const edited = fromJson
+  ? JSON.parse(await fs.readFile(path.resolve(fromJson), "utf8"))
+  : await generateWithClaude();
+
+async function generateWithClaude() {
 
 /* =========================================================
    TOPIC SELECTION PROMPT
@@ -530,7 +546,7 @@ Return the corrected final article in the same schema plus:
    FINAL EDITOR
    ========================================================= */
 
-const edited = await callClaude({
+return await callClaude({
   model,
   input: editorPrompt,
   reasoningEffort: "medium",
@@ -609,6 +625,7 @@ const edited = await callClaude({
     ]
   }
 });
+}
 
 
 /*

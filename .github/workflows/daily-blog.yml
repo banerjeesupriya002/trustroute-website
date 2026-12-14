@@ -1,9 +1,9 @@
 name: TrustRoute Blog Publisher
 
+# Scheduled publishing now runs as a Claude scheduled task on the owner's
+# Claude plan (see scripts/BLOG_PLAYBOOK.md), so this workflow only runs
+# when started by hand. It uses the paid Claude API (ANTHROPIC_API_KEY).
 on:
-  schedule:
-    # Monday, Wednesday and Friday at 09:00 AM IST (03:30 UTC).
-    - cron: "30 3 * * 1,3,5"
   workflow_dispatch:
 
 permissions:

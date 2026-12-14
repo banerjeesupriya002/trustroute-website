@@ -35,7 +35,13 @@ The system rotates across:
 
 The goal is **people-first usefulness**, not publishing filler for SEO. Google says automatically generated content should add value and warns against scaled, unoriginal pages created primarily to manipulate rankings. This workflow therefore uses trend selection, source verification, duplication checks and a quality gate before publishing.
 
-## One-time setup
+## How posts are published now (no API bill)
+
+Posts are researched, written, fact-checked and published by a **Claude scheduled task** that runs on the owner's Claude plan every Monday, Wednesday and Friday at about 08:34 IST. It follows `scripts/BLOG_PLAYBOOK.md` and uses `node scripts/generate-blog.mjs --from-json` for the same category guard, quality gate and page rendering. No API key or separate billing is needed. Manage the schedule in Claude Code under scheduled tasks.
+
+The GitHub Actions workflow below is kept as a manual fallback that uses the paid Claude API.
+
+## One-time setup (only for the manual API fallback)
 
 ### Required
 
