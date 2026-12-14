@@ -1,0 +1,11 @@
+{
+  "name": "trustroute-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "blog": "node scripts/generate-blog.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

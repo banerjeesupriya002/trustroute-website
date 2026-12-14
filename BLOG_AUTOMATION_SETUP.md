@@ -45,9 +45,11 @@ In the GitHub repository that deploys TrustRoute:
 
 Create:
 
-- `OPENAI_API_KEY` — your OpenAI API key.
+- `ANTHROPIC_API_KEY`: your Claude API key from the Claude Console (console.anthropic.com → API keys). The account needs API credits (Console → Billing); turn on auto-reload so posting never stops.
 
-The workflow defaults to `gpt-5.6-terra`, which is designed to balance intelligence and cost and supports web search and structured outputs. You can override it with the repository variable `OPENAI_MODEL` if desired.
+The articles are researched (with live web search), written and fact-checked by Claude. The workflow defaults to `claude-opus-5-5`. You can override it with the repository variable `CLAUDE_MODEL` if desired.
+
+The old `OPENAI_API_KEY` secret is no longer used and can be deleted.
 
 ### Optional Slack failure alert
 
@@ -63,7 +65,7 @@ Your normal deployment must publish repository changes after `git push`. No manu
 
 ## When will posts appear?
 
-Once `OPENAI_API_KEY` is configured and this workflow is committed to the live repository, posts will be scheduled for **Monday, Wednesday and Friday at 09:00 IST**. If a run succeeds, the article is committed and pushed automatically immediately afterward.
+Once `ANTHROPIC_API_KEY` is configured and this workflow is committed to the live repository, posts will be scheduled for **Monday, Wednesday and Friday at 09:00 IST**. If a run succeeds, the article is committed and pushed automatically immediately afterward.
 
 You can also use **Actions → Daily TrustRoute Blog → Run workflow** once to test it immediately; after that, daily runs are automatic.
 

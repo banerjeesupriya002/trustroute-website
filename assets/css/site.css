@@ -1134,3 +1134,16 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
   .btn:hover::after{transform:translateX(-120%)}
   .quiz-choice:active,.t-opt:active,.chip:active,.btn:active,.store-badge:active{transform:scale(.96)}
 }
+
+/* ---------- Rewards ---------- */
+.rewards{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(12px,1.4vw,18px)}
+.reward{display:flex;flex-direction:column;gap:10px}
+.reward .emoji{font-size:2.4rem;line-height:1}
+.reward-badge{align-self:flex-start;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--mint)}
+.reward--hero{background:linear-gradient(140deg,var(--lime),var(--mint));color:#06140f;border-color:transparent}
+.reward--hero .muted{color:#06140f;opacity:.8}
+.reward--hero .reward-badge{color:#06140f;border-color:rgba(6,20,15,.3)}
+.reward-value{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1}
+.rewards-cta{margin-top:clamp(20px,3vw,32px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+@media (max-width:960px){.rewards{grid-template-columns:1fr 1fr}.reward--hero{grid-column:1/-1}}
+@media (max-width:560px){.rewards{grid-template-columns:1fr}}

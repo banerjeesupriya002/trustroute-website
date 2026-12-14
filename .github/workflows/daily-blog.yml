@@ -24,10 +24,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate, fact-check and publish today's article
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate, fact-check and publish today's article (Claude)
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
         run: node scripts/generate-blog.mjs
 
       - name: Commit and publish

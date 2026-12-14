@@ -1,9 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import Anthropic from "@anthropic-ai/sdk";
 
 const ROOT = process.cwd();
-const apiKey = process.env.OPENAI_API_KEY;
-const model = process.env.OPENAI_MODEL || "gpt-5.6-terra";
+const apiKey = process.env.ANTHROPIC_API_KEY;
+const model = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 const minQualityScore = 82;
 const DOWNLOAD_URL = "https://trustroute.app/download/";
 
@@ -119,8 +120,14 @@ function normalizeCategory(category) {
    ========================================================= */
 
 if (!apiKey) {
-  throw new Error("OPENAI_API_KEY GitHub secret is required.");
+  throw new Error("ANTHROPIC_API_KEY GitHub secret is required.");
 }
+
+const anthropic = new Anthropic({ apiKey });
+
+const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+const MAX_PAUSE_RESUMES = 5;
+
 
 
 /* =========================================================
@@ -279,13 +286,12 @@ Return ONLY JSON with:
    SELECT TOPIC
    ========================================================= */
 
-const topic = await callOpenAI({
+const topic = await callClaude({
   model,
-  apiKey,
   input: topicPrompt,
   reasoningEffort: "low",
   maxOutputTokens: 1600,
-  tools: [{ type: "web_search" }],
+  webSearch: true,
   schemaName: "trustroute_topic",
   schema: {
     type: "object",
@@ -433,13 +439,12 @@ Return ONLY the requested JSON.
    WRITE ARTICLE
    ========================================================= */
 
-const draft = await callOpenAI({
+const draft = await callClaude({
   model,
-  apiKey,
   input: writerPrompt,
   reasoningEffort: "medium",
   maxOutputTokens: 7000,
-  tools: [{ type: "web_search" }],
+  webSearch: true,
   schemaName: "trustroute_blog_draft",
   schema: blogSchema()
 });
@@ -525,13 +530,12 @@ Return the corrected final article in the same schema plus:
    FINAL EDITOR
    ========================================================= */
 
-const edited = await callOpenAI({
+const edited = await callClaude({
   model,
-  apiKey,
   input: editorPrompt,
   reasoningEffort: "medium",
   maxOutputTokens: 7000,
-  tools: [{ type: "web_search" }],
+  webSearch: true,
   schemaName: "trustroute_blog_editor",
   schema: {
     type: "object",
@@ -619,6 +623,8 @@ edited.category = normalizeCategory(edited.category);
 /* =========================================================
    EDITORIAL QUALITY GATE
    ========================================================= */
+
+edited.quality_score = Math.max(0, Math.min(100, Math.round(Number(edited.quality_score) || 0)));
 
 if (!edited.publish || edited.quality_score < minQualityScore) {
   throw new Error(
@@ -877,173 +883,169 @@ console.log(
 
 
 /* =========================================================
-   OPENAI
+   CLAUDE
    ========================================================= */
 
-async function callOpenAI({
+/*
+ * Two stages:
+ *
+ * 1. Research + write with Claude and live web search.
+ * 2. Turn that answer into JSON that is guaranteed to match
+ *    the schema (structured outputs, no tools).
+ */
+async function callClaude({
   model,
-  apiKey,
   input,
-  tools,
+  webSearch = false,
   schemaName,
   schema,
   reasoningEffort = "medium",
   maxOutputTokens = 7000
 }) {
+  const jsonSchema = toStructuredOutputSchema(schema);
 
-  const response = await fetch(
-    "https://api.openai.com/v1/responses",
-    {
-      method: "POST",
+  let researched = input;
 
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
+  if (webSearch) {
+    const messages = [
+      {
+        role: "user",
+        content:
+          `${input}\n\nUse web search to research and verify facts. ` +
+          `Then give your complete answer as a single JSON object matching this schema ` +
+          `(named ${schemaName}):\n${JSON.stringify(jsonSchema)}`
+      }
+    ];
 
-      body: JSON.stringify({
+    let message;
+
+    for (let resumes = 0; ; resumes++) {
+      message = await runClaude({
         model,
+        max_tokens: Math.max(16000, maxOutputTokens * 2),
+        thinking: { type: "adaptive" },
+        output_config: { effort: reasoningEffort },
+        tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 8 }],
+        messages
+      });
 
-        reasoning: {
-          effort: reasoningEffort
-        },
+      if (message.stop_reason !== "pause_turn") break;
 
-        max_output_tokens: maxOutputTokens,
+      if (resumes >= MAX_PAUSE_RESUMES) {
+        throw new Error("Claude web research did not finish after several resumes.");
+      }
 
-        tools,
-
-        input,
-
-        text: {
-          format: {
-            type: "json_schema",
-            name: schemaName,
-            strict: true,
-            schema
-          }
-        }
-      })
-    }
-  );
-
-
-  if (!response.ok) {
-    const raw = await response.text();
-    let parsed = null;
-
-    try {
-      parsed = JSON.parse(raw);
-    } catch {
-      // Keep the raw response for non-JSON API/proxy errors.
+      // Resume a paused server-side tool loop: send the paused turn back unchanged.
+      messages.push({ role: "assistant", content: message.content });
     }
 
-    const code = parsed?.error?.code;
+    researched = collectText(message);
 
-    if (code === "credit_balance_exhausted") {
-      throw new Error(
-        "OpenAI API credits are exhausted (credit_balance_exhausted). Add API credits in the OpenAI API billing settings, then rerun this workflow. This is an API billing issue, not a TrustRoute website/code issue."
-      );
+    if (!researched) {
+      throw new Error(`Claude returned no text after web research (stop_reason=${message.stop_reason}).`);
     }
-
-    throw new Error(
-      `OpenAI API error${code ? ` (${code})` : ""}: ${raw}`
-    );
   }
 
+  const formatted = await runClaude({
+    model,
+    max_tokens: Math.max(16000, maxOutputTokens * 2),
+    thinking: { type: "adaptive" },
+    output_config: {
+      effort: "low",
+      format: { type: "json_schema", schema: jsonSchema }
+    },
+    messages: [
+      {
+        role: "user",
+        content: webSearch
+          ? "Return the following answer as JSON that matches the required schema. " +
+            "Keep every fact, URL, number and HTML exactly as written; do not add new claims.\n\n" +
+            researched
+          : researched
+      }
+    ]
+  });
 
-  const data = await response.json();
-
-
-  /*
-   * IMPORTANT FIX
-   *
-   * Do NOT rely only on:
-   *
-   * data.output_text
-   *
-   * With Responses API + web_search +
-   * structured JSON output, the response text
-   * can be nested inside:
-   *
-   * data.output[].content[]
-   *
-   * Therefore we extract the text robustly.
-   */
-
-  const text = extractResponseText(data);
-
-
-  if (!text) {
-
-    const outputTypes =
-      Array.isArray(data.output)
-        ? data.output
-            .map(item => item?.type || "unknown")
-            .join(", ")
-        : "none";
-
-    throw new Error(
-      `OpenAI returned no text content. output_types=${outputTypes}`
-    );
-  }
-
+  const text = collectText(formatted);
 
   try {
-
     return JSON.parse(text);
-
-  } catch (err) {
-
-    throw new Error(
-      `OpenAI returned non-JSON text: ${text.slice(0, 500)}`
-    );
+  } catch {
+    throw new Error(`Claude returned non-JSON text: ${text.slice(0, 500)}`);
   }
 }
 
 
-/* =========================================================
-   RESPONSE TEXT EXTRACTION
-   ========================================================= */
+async function runClaude(params) {
+  let message;
 
-function extractResponseText(data) {
-
-  /*
-   * First support the convenient top-level field
-   * if OpenAI provides it.
-   */
-
-  if (
-    typeof data?.output_text === "string" &&
-    data.output_text.trim()
-  ) {
-
-    return data.output_text.trim();
-  }
-
-
-  /*
-   * Otherwise inspect the Responses API output.
-   */
-
-  const parts = [];
-
-
-  for (const item of data?.output || []) {
-
-    for (const content of item?.content || []) {
-
-      if (
-        typeof content?.text === "string" &&
-        content.text.trim()
-      ) {
-
-        parts.push(content.text.trim());
-      }
+  try {
+    message = await anthropic.beta.messages
+      .stream({
+        ...params,
+        betas: [FALLBACK_BETA],
+        fallbacks: "default"
+      })
+      .finalMessage();
+  } catch (err) {
+    if (err instanceof Anthropic.AuthenticationError) {
+      throw new Error(
+        "Claude API key was rejected. Check the ANTHROPIC_API_KEY GitHub secret."
+      );
     }
+
+    if (
+      err instanceof Anthropic.APIError &&
+      /credit balance/i.test(String(err.message))
+    ) {
+      throw new Error(
+        "Claude API credits are exhausted. Add credits in the Claude Console (Billing), then rerun this workflow. This is an API billing issue, not a TrustRoute website/code issue."
+      );
+    }
+
+    throw err;
   }
 
+  if (message.stop_reason === "refusal") {
+    throw new Error("Claude declined this request (stop_reason=refusal).");
+  }
 
-  return parts.join("\n").trim();
+  if (message.stop_reason === "max_tokens") {
+    throw new Error("Claude response was cut off (max_tokens). Raise maxOutputTokens.");
+  }
+
+  return message;
+}
+
+
+function collectText(message) {
+  return message.content
+    .filter(block => block.type === "text")
+    .map(block => block.text)
+    .join("")
+    .trim();
+}
+
+
+/*
+ * Structured outputs do not accept numeric range keywords,
+ * so drop them (quality_score is clamped in code instead).
+ */
+function toStructuredOutputSchema(node) {
+  if (Array.isArray(node)) return node.map(toStructuredOutputSchema);
+
+  if (node && typeof node === "object") {
+    const out = {};
+
+    for (const [key, value] of Object.entries(node)) {
+      if (["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"].includes(key)) continue;
+      out[key] = toStructuredOutputSchema(value);
+    }
+
+    return out;
+  }
+
+  return node;
 }
 
 
