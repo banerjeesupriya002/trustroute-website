@@ -889,6 +889,8 @@ button.chip:hover{border-color:var(--mint)}
 .footer-giant .fill span{color:var(--text)}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;padding-block:28px 110px;border-top:1px solid var(--line);margin-top:20px;font-size:.84rem;color:var(--dim)}
 .footer-bottom .disclaimer{max-width:72ch}
+.footer-bottom .legal-entity{flex-basis:100%;max-width:none;order:-1}
+.footer-bottom .legal-entity a{text-decoration:underline}
 @media (min-width:861px){.footer-bottom{padding-bottom:30px}}
 @media (max-width:860px){.footer-top{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 
