@@ -379,7 +379,7 @@
     <div class="section-head center">
       <span class="kicker reveal"><span class="dot"></span>TrustRoute Rewards</span>
       <h2 class="h-xl" data-split>Ride. Earn. <span class="grad-text">Unbox.</span> 🎁</h2>
-      <p class="lede reveal">Your commute now pays you back. Grab a welcome goodie bag on your very first ride, earn rewards every time you complete a trip, and unlock a grand goodie bag at every big milestone.</p>
+      <p class="lede reveal">Your commute now pays you back. Grab a welcome goodie bag on your very first ride, scratch a card on every ride, and unlock a grand goodie bag at every big milestone. For riders and car owners alike.</p>
     </div>
 
     <div class="rw-grid stagger">
@@ -388,21 +388,25 @@
         <div class="rw-gift" aria-hidden="true"><span class="rw-lid"></span><span class="rw-box"></span><span class="rw-ribbon"></span><span class="rw-spark s1">✦</span><span class="rw-spark s2">✦</span><span class="rw-spark s3">✦</span></div>
         <h3>Welcome goodie bag</h3>
         <p class="rw-worth">worth <b>₹7,000</b></p>
-        <p>Complete your first ride on TrustRoute and a goodie bag is yours. Day one, instant flex.</p>
+        <p>Complete your first ride on TrustRoute and a goodie bag is yours. Same big bag for car owners and riders.</p>
       </article>
       <article class="card rw-card">
-        <span class="rw-ico" aria-hidden="true">💸</span>
-        <h3>Rewards on every ride</h3>
-        <p>Every completed ride earns you rewards. No minimum, no catch. Ride as rider or owner and keep stacking.</p>
+        <span class="rw-ico" aria-hidden="true">🎟️</span>
+        <h3>A scratch card on every ride</h3>
+        <p>Every ride that counts gets you a scratch card. Coupons from partner brands land at your 3rd, 5th, 15th, 35th and 75th ride.</p>
       </article>
       <article class="card rw-card">
         <span class="rw-ico" aria-hidden="true">🏆</span>
         <h3>Grand goodie bags at milestones</h3>
-        <p>Hit your 10th, 25th, 50th and 100th ride, and keep going, for a grand goodie bag at every milestone.</p>
+        <p>Hit your 10th, 25th, 50th and 100th ride for a real, physical goodie bag that gets bigger every time.</p>
       </article>
     </div>
 
     <div class="rw-track card reveal" id="rwTrack">
+      <div class="seg-ctrl rw-role" role="tablist" aria-label="Show rewards for">
+        <button type="button" role="tab" class="is-active" aria-selected="true" data-role="rider">🙋 I’m a rider</button>
+        <button type="button" role="tab" aria-selected="false" data-role="owner">🚗 I’m a car owner</button>
+      </div>
       <div class="rw-track-head">
         <div>
           <span class="lbl" id="rwLbl">Drag to see your rewards</span>
@@ -412,19 +416,31 @@
       </div>
       <input type="range" class="slider" id="rwSlider" min="0" max="120" step="1" value="1" aria-labelledby="rwLbl" aria-describedby="rwNext">
       <ol class="rw-stops" id="rwStops">
-        <li data-at="1"><span class="rw-dot">🎁</span><b>1st</b><small>₹7,000 goodie bag</small></li>
-        <li data-at="10"><span class="rw-dot">🎁</span><b>10th</b><small>Grand goodie bag</small></li>
-        <li data-at="25"><span class="rw-dot">🎁</span><b>25th</b><small>Grand goodie bag</small></li>
-        <li data-at="50"><span class="rw-dot">🎁</span><b>50th</b><small>Grand goodie bag</small></li>
-        <li data-at="100"><span class="rw-dot">👑</span><b>100th</b><small>Grand goodie bag</small></li>
-        <li data-at="999" class="rw-more"><span class="rw-dot">♾️</span><b>&amp; beyond</b><small>More milestones</small></li>
+        <li data-at="1" data-bag="1"><span class="rw-dot">🎁</span><b>1st</b><small data-rider="₹7,000 welcome bag" data-owner="₹7,000 welcome bag">₹7,000 welcome bag</small></li>
+        <li data-at="3"><span class="rw-dot">🎟️</span><b>3rd</b><small data-rider="Food &amp; coffee coupon" data-owner="Car-wash coupon">Food &amp; coffee coupon</small></li>
+        <li data-at="5"><span class="rw-dot">🎟️</span><b>5th</b><small data-rider="Shopping coupon" data-owner="Fuel or FASTag coupon">Shopping coupon</small></li>
+        <li data-at="10" data-bag="1"><span class="rw-dot">🎁</span><b>10th</b><small data-rider="Commuter kit" data-owner="Car kit">Commuter kit</small></li>
+        <li data-at="15"><span class="rw-dot">🎟️</span><b>15th</b><small data-rider="Brand coupon" data-owner="Car-care coupon">Brand coupon</small></li>
+        <li data-at="25" data-bag="1"><span class="rw-dot">🎁</span><b>25th</b><small data-rider="Bigger goodie bag" data-owner="Bigger car goodie bag">Bigger goodie bag</small></li>
+        <li data-at="35"><span class="rw-dot">🎟️</span><b>35th</b><small data-rider="Brand coupon" data-owner="Brand coupon">Brand coupon</small></li>
+        <li data-at="50" data-bag="1"><span class="rw-dot">🎁</span><b>50th</b><small data-rider="Premium goodie bag" data-owner="Premium car goodie bag">Premium goodie bag</small></li>
+        <li data-at="75"><span class="rw-dot">🎟️</span><b>75th</b><small data-rider="Bigger brand coupon" data-owner="Bigger brand coupon">Bigger brand coupon</small></li>
+        <li data-at="100" data-bag="1"><span class="rw-dot">👑</span><b>100th</b><small data-rider="Top reward + “100 Rides” badge" data-owner="Top reward + “Trusted Owner” badge">Top reward + “100 Rides” badge</small></li>
+        <li data-at="999" class="rw-more"><span class="rw-dot">🔒</span><b>200 · 365 · 500 · 1000</b><small>Coming soon</small></li>
       </ol>
       <div class="rw-foot">
         <a class="btn btn--lime magnetic" href="#download">Claim my first goodie bag <span class="arrow">→</span></a>
         <button type="button" class="btn rw-share">Tell your office squad 📲</button>
       </div>
     </div>
-    <p class="sample-note reveal" style="margin-top:16px">ⓘ Rewards are for completed rides on TrustRoute. Goodie-bag contents, values and eligibility are set by TrustRoute and may change. Terms apply.</p>
+
+    <div class="rw-rules stagger">
+      <div class="card rw-rule"><span aria-hidden="true">⏱️</span><div><b>Rides that count</b><p>A ride counts once it is completed, lasts at least 15 minutes and has at least 2 verified members on board.</p></div></div>
+      <div class="card rw-rule"><span aria-hidden="true">🙋</span><div><b>For riders</b><p>Every completed ride you take counts towards your milestones.</p></div></div>
+      <div class="card rw-rule"><span aria-hidden="true">🚗</span><div><b>For car owners</b><p>Every completed trip with at least one verified rider counts once, however many seats you fill.</p></div></div>
+      <div class="card rw-rule"><span aria-hidden="true">📅</span><div><b>Fair play</b><p>Up to 2 counted rides a day. Grand goodie bags are sent after a short check, once the ride has no open complaint.</p></div></div>
+    </div>
+    <p class="sample-note reveal" style="margin-top:16px">ⓘ Rewards are for completed rides on TrustRoute that meet the rules above. The welcome goodie bag is for a limited number of early members. Goodie-bag contents, coupon partners, values and eligibility are set by TrustRoute and may change. Terms apply.</p>
   </div>
 </section>
 
@@ -661,7 +677,7 @@
       <details class="faq-item"><summary>How does payment work?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Payment is made directly between the rider and owner via UPI. TrustRoute does not process, hold, or take commission from the payment.</p></details>
       <details class="faq-item"><summary>Can I choose women-only rides?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Yes. Women-only ride matching is available for users who prefer that option.</p></details>
       <details class="faq-item"><summary>What happens if someone cancels?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Owners can cancel freely up to 3 hours before departure; riders can cancel booked seats freely up to 2 hours before departure. Owner reschedules within 2 hours of departure are recorded on the owner's reliability record.</p></details>
-      <details class="faq-item"><summary>How do TrustRoute Rewards work?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Complete your first ride to get a welcome goodie bag worth ₹7,000. After that, every completed ride earns rewards, and you unlock a grand goodie bag at your 10th, 25th, 50th and 100th ride, with more milestones beyond that. Rewards apply to completed rides only, and contents, values and eligibility are set by TrustRoute and may change.</p></details>
+      <details class="faq-item"><summary>How do TrustRoute Rewards work?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">Complete your first ride to get a welcome goodie bag worth ₹7,000, for car owners and riders alike (limited to early members). After that, every ride that counts earns a scratch card, partner-brand coupons arrive at your 3rd, 5th, 15th, 35th and 75th ride, and you unlock a physical grand goodie bag at your 10th, 25th, 50th and 100th ride. A ride counts when it is completed, lasts at least 15 minutes and has at least 2 verified members. Riders earn for each ride they take; car owners earn once per trip with at least one verified rider. Up to 2 rides a day count. Contents, partners, values and eligibility are set by TrustRoute and may change.</p></details>
       <details class="faq-item"><summary>Is TrustRoute a taxi or transport service?<span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. TrustRoute is a platform that connects verified individuals travelling the same route to arrange cost-sharing. It does not operate vehicles or provide taxi services.</p></details>
     </div>
   </div>

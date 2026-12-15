@@ -266,13 +266,15 @@
     const slider = $('#rwSlider', rw), out = $('#rwRides', rw), unit = $('#rwUnit', rw), next = $('#rwNext', rw);
     const stops = $$('#rwStops li[data-at]', rw).filter((li) => !li.classList.contains('rw-more'));
     const marks = stops.map((li) => +li.dataset.at);
+    const bagMarks = stops.filter((li) => li.dataset.bag).map((li) => +li.dataset.at);
     const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
-    let prev = +slider.value;
+    let prev = +slider.value, role = 'rider';
     const paint = (celebrate) => {
       const n = +slider.value;
       slider.style.setProperty('--p', (n / +slider.max) * 100 + '%');
       out.textContent = n === +slider.max ? n + '+' : n;
-      unit.textContent = n === 1 ? 'ride completed' : 'rides completed';
+      const word = role === 'owner' ? 'trip' : 'ride';
+      unit.textContent = n === 1 ? word + ' completed' : word + 's completed';
       const upcoming = marks.find((m) => m > n);
       stops.forEach((li, i) => {
         const on = n >= marks[i];
@@ -284,18 +286,27 @@
           if (TR.confetti) TR.confetti(r.left + r.width / 2, r.top + r.height / 2, 70);
         }
       });
-      const bags = marks.filter((m) => n >= m).length;
-      if (n === 0) next.innerHTML = 'Complete your <b>1st ride</b> to unlock a <b>₹7,000 goodie bag</b> 🎁';
-      else if (upcoming) next.innerHTML = `${bags} goodie bag${bags > 1 ? 's' : ''} unlocked + rewards on all ${n} ride${n > 1 ? 's' : ''}. <b>${upcoming - n} more</b> to your ${ord(upcoming)}-ride grand goodie bag.`;
-      else next.innerHTML = `All ${bags} goodie bags unlocked 👑 and more milestones keep coming.`;
+      const bags = bagMarks.filter((m) => n >= m).length;
+      const coupons = marks.filter((m) => n >= m).length - bags;
+      const nextLi = stops[marks.indexOf(upcoming)];
+      const nextName = nextLi ? nextLi.querySelector('small').textContent.toLowerCase() : '';
+      if (n === 0) next.innerHTML = 'Complete your <b>1st ' + word + '</b> to unlock a <b>₹7,000 goodie bag</b> 🎁';
+      else if (upcoming) next.innerHTML = `${bags} goodie bag${bags !== 1 ? 's' : ''}${coupons ? ` + ${coupons} coupon${coupons > 1 ? 's' : ''}` : ''} unlocked, plus a scratch card on every ${word}. <b>${upcoming - n} more</b> to your ${ord(upcoming)}-${word} ${nextName}.`;
+      else next.innerHTML = `All ${bags} goodie bags and ${coupons} coupons unlocked 👑 Bigger milestones are coming soon.`;
       prev = n;
     };
+    $$('.rw-role button', rw).forEach((btn) => btn.addEventListener('click', () => {
+      role = btn.dataset.role;
+      $$('.rw-role button', rw).forEach((b) => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
+      stops.forEach((li) => { const sm = li.querySelector('small'); if (sm.dataset[role]) sm.textContent = sm.dataset[role]; });
+      paint(false);
+    }));
     slider.addEventListener('input', () => paint(true));
     paint(false);
     const share = $('.rw-share', rw);
     if (share && TR.share) share.addEventListener('click', () => TR.share({
       title: 'TrustRoute Rewards',
-      text: 'TrustRoute gives a ₹7,000 goodie bag on your first ride, rewards on every ride and grand goodie bags at 10, 25, 50 and 100 rides 🎁 Let’s commute together:',
+      text: 'TrustRoute gives car owners and riders a ₹7,000 goodie bag on their first ride, a scratch card on every ride, brand coupons and grand goodie bags at 10, 25, 50 and 100 rides 🎁 Let’s commute together:',
       url: location.origin + location.pathname + '#rewards'
     }));
   }
