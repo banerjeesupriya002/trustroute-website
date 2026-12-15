@@ -285,7 +285,7 @@
         }
       });
       const bags = marks.filter((m) => n >= m).length;
-      if (n === 0) next.innerHTML = 'Complete your <b>1st ride</b> to unlock a <b>₹5,000 goodie bag</b> 🎁';
+      if (n === 0) next.innerHTML = 'Complete your <b>1st ride</b> to unlock a <b>₹7,000 goodie bag</b> 🎁';
       else if (upcoming) next.innerHTML = `${bags} goodie bag${bags > 1 ? 's' : ''} unlocked + rewards on all ${n} ride${n > 1 ? 's' : ''}. <b>${upcoming - n} more</b> to your ${ord(upcoming)}-ride grand goodie bag.`;
       else next.innerHTML = `All ${bags} goodie bags unlocked 👑 and more milestones keep coming.`;
       prev = n;
@@ -295,7 +295,7 @@
     const share = $('.rw-share', rw);
     if (share && TR.share) share.addEventListener('click', () => TR.share({
       title: 'TrustRoute Rewards',
-      text: 'TrustRoute gives a ₹5,000 goodie bag on your first ride, rewards on every ride and grand goodie bags at 10, 25, 50 and 100 rides 🎁 Let’s commute together:',
+      text: 'TrustRoute gives a ₹7,000 goodie bag on your first ride, rewards on every ride and grand goodie bags at 10, 25, 50 and 100 rides 🎁 Let’s commute together:',
       url: location.origin + location.pathname + '#rewards'
     }));
   }
