@@ -1,7 +1,7 @@
 # TrustRoute Journal: scheduled Claude publishing playbook
 
 This is the playbook for the scheduled Claude session that publishes a TrustRoute Journal
-article every Monday, Wednesday and Friday morning (IST). It runs on the owner's Claude plan,
+article once a week, every Monday morning (IST), on a topic trending that week. It runs on the owner's Claude plan,
 so it needs no API key and has no separate bill.
 
 The editorial rules are the ones already used by the API pipeline in

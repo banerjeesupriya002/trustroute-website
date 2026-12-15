@@ -154,6 +154,24 @@ main.article > article li::marker{color:var(--teal-500)}
 main.article > article a{color:var(--teal-600);text-decoration:underline;text-decoration-color:rgba(21,145,114,.35);text-underline-offset:3px;transition:text-decoration-color .2s}
 main.article > article a:hover{text-decoration-color:currentColor}
 main.article > article strong{color:var(--ink-900);font-weight:600}
+/* every "TrustRoute" mention: bold link to the download page */
+main.article > article strong > a[href*="trustroute.app/download"]{font-weight:700;color:var(--teal-600)}
+
+/* ---- download call-to-action (end of every article) ---- */
+.download-cta{
+  margin:48px 0 0;padding:30px 30px 32px;border-radius:20px;
+  background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:rgba(255,255,255,.82);
+  box-shadow:0 20px 44px -22px rgba(6,20,32,.45);
+}
+.download-cta p{margin:0 0 18px;line-height:1.6}
+.download-cta .download-cta__title{font:600 1.3rem/1.3 var(--f-display);color:var(--white);margin-bottom:10px}
+.download-cta strong a{color:var(--teal-300);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.download-cta__btn{
+  display:inline-flex;align-items:center;border-radius:999px;padding:.85em 1.5em;
+  background:var(--teal-500);color:var(--white);font-weight:700;font-size:.95rem;
+  transition:transform .25s var(--ease),background .25s;
+}
+.download-cta__btn:hover{background:var(--teal-400);transform:translateY(-1px)}
 
 /* pull-quote styling with a decorative quotation mark */
 main.article > article blockquote{

@@ -233,7 +233,7 @@ TREND DISCOVERY
 
 Use fresh public web research.
 
-Look for developments from the last 7 days when a current-news angle exists, while also allowing evergreen topics when they have stronger reader value.
+This is a WEEKLY article, so it must be about what is trending right now. Pick a story that Indian commuters are talking about this week (last 7 days): a news event, a viral commuting problem, a new rule, a disruption or a widely shared debate. Only fall back to an evergreen topic if nothing relevant and verifiable is trending.
 
 Consider:
 
@@ -438,8 +438,9 @@ STYLE
 - Use HTML only in body_html.
 - Include inline source links for important factual claims using:
   <a href="URL" rel="nofollow noopener" target="_blank">Source</a>
-- Finish with a useful takeaway and a restrained TrustRoute connection.
-- Do not finish with a hard sales pitch.
+- Finish with a useful takeaway, then a clear, warm closing paragraph that invites the reader to download TrustRoute (for example: "Download TrustRoute to find verified co-commuters on your route."). Mention TrustRoute at least twice in the article.
+- Always write the brand exactly as "TrustRoute". Every mention is automatically turned into a bold link to https://trustroute.app/download/, so do not add your own link or bold around it.
+- TrustRoute copy rules: never call it "free", "safe" or "safest", never promise safety, never quote prices or user numbers.
 
 CATEGORY
 
@@ -495,7 +496,7 @@ A GOOD ARTICLE MUST:
 4. Avoid fabricated statistics, quotes, partnerships, customer stories or safety guarantees.
 5. Explain why the issue matters to Indian commuters/corporates/women where relevant.
 6. Connect TrustRoute naturally and accurately.
-7. Where the article mentions TrustRoute as a product, ensure the reader has a clear path to https://trustroute.app/download/.
+7. End with a clear invitation to download TrustRoute (https://trustroute.app/download/), without hype, and follow the copy rules: never "free", "safe" or "safest", no safety promises, no prices or user numbers.
 8. Avoid substantial overlap with these recent titles:
 
 ${JSON.stringify(recentHistory.slice(0, 30))}
@@ -789,6 +790,13 @@ const articleHtml = `<!doctype html>
   <article>
     ${post.body_html}
   </article>
+
+
+  <aside class="download-cta">
+    <p class="download-cta__title">Commute with verified people on your route</p>
+    <p>Find Aadhaar-verified co-commuters, share empty seats and pay by UPI with <strong><a href="${DOWNLOAD_URL}" rel="noopener">TrustRoute</a></strong>.</p>
+    <a class="download-cta__btn" href="${DOWNLOAD_URL}" rel="noopener">Download TrustRoute</a>
+  </aside>
 
 
   <div class="sources">
@@ -1195,12 +1203,14 @@ function promoteTrustRoute(html) {
       return part;
     }
 
-    if (insideAnchor || !/\bTrustRoute\b/i.test(part)) {
+    if (insideAnchor || !/\bTrust\s?Route\b/i.test(part)) {
       return part;
     }
 
+    // Catches spelling variants too (Trustroute, TRUSTROUTE, Trust Route)
+    // and always shows the brand as "TrustRoute".
     return part.replace(
-      /\bTrustRoute\b/g,
+      /\bTrust\s?Route\b/gi,
       `<strong><a href="${DOWNLOAD_URL}" rel="noopener">TrustRoute</a></strong>`
     );
   }).join("");

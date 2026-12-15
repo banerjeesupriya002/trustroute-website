@@ -2,9 +2,9 @@
 
 The website keeps its existing design and Blog tab. This workflow automates the editorial and publishing process without changing the front-end.
 
-## What happens three times a week
+## What happens every week
 
-**Monday, Wednesday and Friday at 09:00 IST:** GitHub Actions starts the pipeline.
+**Every Monday morning (IST):** a Claude scheduled task starts the pipeline. Every mention of TrustRoute is a bold link to https://trustroute.app/download/ and each article ends with a Download TrustRoute box.
 
 1. Searches the live public web for timely mobility/commuting stories and useful evergreen questions.
 2. Scores candidate topics for freshness, reader value, evidence quality, TrustRoute relevance and duplication risk.
@@ -37,7 +37,7 @@ The goal is **people-first usefulness**, not publishing filler for SEO. Google s
 
 ## How posts are published now (no API bill)
 
-Posts are researched, written, fact-checked and published by a **Claude scheduled task** that runs on the owner's Claude plan every Monday, Wednesday and Friday at about 08:34 IST. It follows `scripts/BLOG_PLAYBOOK.md` and uses `node scripts/generate-blog.mjs --from-json` for the same category guard, quality gate and page rendering. No API key or separate billing is needed. Manage the schedule in Claude Code under scheduled tasks.
+Posts are researched, written, fact-checked and published by a **Claude scheduled task** that runs on the owner's Claude plan once a week, every Monday at about 08:34 IST, on a trending topic. It follows `scripts/BLOG_PLAYBOOK.md` and uses `node scripts/generate-blog.mjs --from-json` for the same category guard, quality gate and page rendering. No API key or separate billing is needed. Manage the schedule in Claude Code under scheduled tasks.
 
 The GitHub Actions workflow below is kept as a manual fallback that uses the paid Claude API.
 
